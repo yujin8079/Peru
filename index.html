@@ -92,6 +92,9 @@ td:last-child,th:last-child{text-align:right}
 .hidden{display:none!important}
 .userbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .userbar .grow{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.todo{display:flex;gap:8px;align-items:flex-start;padding:6px 0;cursor:pointer}
+.todo input{width:20px;height:20px;flex:none;margin-top:1px}
+.todo input:checked + span{text-decoration:line-through;opacity:.55}
 </style>
 </head>
 <body>
@@ -148,6 +151,11 @@ td:last-child,th:last-child{text-align:right}
         <li>5/22（六）星宇 JX001 洛杉磯 → 台北，5/23（日）抵達</li>
       </ul>
       <p class="mut">洛杉磯兩段停留（5/8–5/10、5/20–5/22）住宿待確認。</p>
+      <h3 style="margin:12px 0 4px">🛫 國內航班（班次已選、未訂，促銷監看中）</h3>
+      <ul class="small" style="margin:4px 0;padding-left:18px">
+        <li>5/13（四）LATAM LA2069 19:50 利馬 → 21:10 庫斯科（早到機場可申請同日改搭 18:05 LA2217）</li>
+        <li>5/19（三）LATAM LA2029 15:35 庫斯科 → 17:10 利馬（當晚銜接 5/20 00:50 國際線）</li>
+      </ul>
     </section>
     <section class="card">
       <h2>🗓️ 每日行程</h2>
@@ -155,14 +163,20 @@ td:last-child,th:last-child{text-align:right}
     </section>
     <section class="card">
       <h2>📌 待訂清單</h2>
-      <ul class="small" style="margin:4px 0;padding-left:18px">
-        <li>利馬 Miraflores 住宿 2 晚、庫斯科住宿 5 晚（5/13、5/14 與 5/16–5/18）</li>
-        <li>Cruz del Sur 巴士：5/12 07:45 去 Paracas、5/13 12:10 回利馬（班次已選）</li>
-        <li>國內機票：5/13 LA2069 19:50 利馬→庫斯科、5/19 LA2029 15:35 庫斯科→利馬（班次已選）</li>
-        <li>5/13 納斯卡線小飛機（皮斯科出發）</li>
-        <li>一日團：5/12 Huacachina、5/15 聖谷、5/17 Pisac 半日、5/18 彩虹山</li>
-        <li>5/16 熱水鎮 ↔ 馬丘比丘接駁巴士（可現場買）</li>
-        <li>庫斯科 BTC 通票 S/130（現場買，聖谷團出發前先確認團費是否含票）</li>
+      <p class="mut" id="todoProgress"></p>
+      <ul class="small todoList" style="margin:4px 0;padding-left:2px;list-style:none">
+        <li><label class="todo"><input type="checkbox" data-todo="lima-hotel" onchange="toggleTodo(this)"> <span>利馬 Miraflores 住宿 2 晚（5/10、5/11）</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="cusco-hotel" onchange="toggleTodo(this)"> <span>庫斯科住宿 5 晚（5/13、5/14 與 5/16–5/18）</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="bus" onchange="toggleTodo(this)"> <span>Cruz del Sur 巴士：5/12 07:45 去 Paracas、5/13 12:10 回利馬（班次已選）</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="domestic-flight" onchange="toggleTodo(this)"> <span>國內機票：5/13 LA2069 19:50 利馬→庫斯科、5/19 LA2029 15:35 庫斯科→利馬（班次已選）</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="nazca" onchange="toggleTodo(this)"> <span>5/13 納斯卡線小飛機（皮斯科出發）</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="huacachina" onchange="toggleTodo(this)"> <span>5/12 Huacachina 半日團（越野車＋滑沙）</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="sacred-valley" onchange="toggleTodo(this)"> <span>5/15 聖谷一日團</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="pisac" onchange="toggleTodo(this)"> <span>5/17 Pisac 半日遊</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="rainbow" onchange="toggleTodo(this)"> <span>5/18 彩虹山一日團</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="mp-bus" onchange="toggleTodo(this)"> <span>5/16 熱水鎮 ↔ 馬丘比丘接駁巴士（可現場買）</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="btc" onchange="toggleTodo(this)"> <span>庫斯科 BTC 通票 S/130（現場買，聖谷團出發前先確認團費是否含票）</span></label></li>
+        <li><label class="todo"><input type="checkbox" data-todo="la-hotel" onchange="toggleTodo(this)"> <span>洛杉磯住宿（5/8–5/10、5/20–5/22）</span></label></li>
       </ul>
     </section>
   </main>
@@ -351,6 +365,33 @@ function setGate(state, email){
   if(state==="ok") $("userInfo").textContent = "👋 " + email;
 }
 
+
+// 待訂清單勾選（本機先存，登入後同步到 Supabase todos 表，兩人共用）
+function todoState(){ try{return JSON.parse(localStorage.getItem("peruTodos")||"{}")}catch(e){return{}} }
+function renderTodos(){
+  const st = todoState(); let done=0,total=0;
+  document.querySelectorAll("[data-todo]").forEach(cb=>{
+    total++; cb.checked = !!st[cb.dataset.todo]; if(cb.checked) done++;
+  });
+  const p=$("todoProgress"); if(p) p.textContent = `已完成 ${done} / ${total}`;
+}
+async function toggleTodo(cb){
+  const st=todoState(); st[cb.dataset.todo]=cb.checked;
+  localStorage.setItem("peruTodos",JSON.stringify(st)); renderTodos();
+  if(sb && me){
+    await sb.from("todos").upsert({id:cb.dataset.todo,done:cb.checked,updated_by:me,updated_at:new Date().toISOString()});
+  }
+}
+async function loadTodos(){
+  renderTodos();
+  if(!sb || !me) return;
+  const {data,error} = await sb.from("todos").select("*");
+  if(error || !data) return;
+  const st=todoState();
+  data.forEach(r=>{ st[r.id]=r.done; });
+  localStorage.setItem("peruTodos",JSON.stringify(st)); renderTodos();
+}
+
 async function loadExpenses(){
   if(!sb || !me){ renderExpenses(); return; }
   const { data, error } = await sb.from("expenses")
@@ -440,7 +481,7 @@ async function delExp(id){
   if(!confirm(`確定刪除「${e ? e.item : "這筆"}」？`)) return;
   const { error } = await sb.from("expenses").delete().eq("id", id);
   if(error){ toast("刪除失敗：" + error.message); return; }
-  toast("已刪除"); if(editingId===id) resetForm(); loadExpenses();
+  toast("已刪除"); if(editingId===id) resetForm(); loadExpenses(); loadTodos();
 }
 $("expForm").addEventListener("submit", async ev => {
   ev.preventDefault();
@@ -465,13 +506,13 @@ $("expForm").addEventListener("submit", async ev => {
   $("saveBtn").disabled = false;
   if(error){ toast("儲存失敗：" + error.message); return; }
   toast(editingId ? "已更新" : "已新增");
-  resetForm(); loadExpenses();
+  resetForm(); loadExpenses(); loadTodos();
 });
 
 async function init(){
   $("sqlText").textContent = SQL_TEXT;
   $("sqlText2").textContent = SQL_TEXT;
-  renderDays(); resetForm();
+  renderDays(); renderTodos(); resetForm();
   if(!configured){ setGate("setup"); renderExpenses(); return; }
   if(!window.supabase){ setGate("login"); $("loginMsg").textContent="Supabase 程式庫載入失敗，請檢查網路後重新整理。"; return; }
   sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
@@ -480,7 +521,7 @@ async function init(){
     const email = s?.user?.email?.toLowerCase();
     if(!email){ me = null; setGate("login"); return; }
     if(!ALLOWED_EMAILS.map(x=>x.toLowerCase()).includes(email)){ me = null; setGate("denied", email); return; }
-    me = s.user; setGate("ok", email); loadExpenses();
+    me = s.user; setGate("ok", email); loadExpenses(); loadTodos();
   };
   apply(session);
   sb.auth.onAuthStateChange((_e, s) => apply(s));
