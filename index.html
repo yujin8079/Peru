@@ -143,6 +143,14 @@ td:last-child,th:last-child{text-align:right}
   <!-- 行程頁籤 -->
   <main id="tab-trip">
     <section class="card">
+      <h2>🧭 總覽</h2>
+      <p class="small" style="background:#123f3a;color:#fff;border-radius:12px;padding:12px;line-height:1.9">台北 TPE › 洛杉磯 LAX › 利馬 LIM › 帕拉卡斯 › 納斯卡線 › 庫斯科 CUZ › 聖谷 › 熱水鎮 › 馬丘比丘 › 彩虹山 › 利馬 LIM › 洛杉磯 LAX › 台北 TPE</p>
+      <div style="display:flex;gap:10px;text-align:center">
+        <div style="flex:1;border:1px solid #e5dcc8;border-radius:12px;padding:10px"><div style="font-size:26px;font-weight:700;color:#2e7d4f">5 項</div><div class="mut">已訂（國際航班、Betania、Inti Punku、馬丘比丘門票、火車）</div></div>
+        <div style="flex:1;border:1px solid #e5dcc8;border-radius:12px;padding:10px"><div style="font-size:26px;font-weight:700;color:#c2542a" id="statTodo">12 項</div><div class="mut">待訂（見下方待訂清單）</div></div>
+      </div>
+    </section>
+    <section class="card">
       <h2>🌤️ 今日天氣・匯率</h2>
       <div id="weatherFx" class="small">載入中…</div>
       <p class="mut">每天開啟時自動更新（Open-Meteo／即時匯率）。<span class="badge">已訂</span> 綠色＝已訂好，<span class="badge wait">待訂</span> 黃色＝還沒訂。</p>
@@ -168,12 +176,16 @@ td:last-child,th:last-child{text-align:right}
     </section>
     <section class="card">
       <h2>⛰️ 海拔高度提醒</h2>
-      <ul class="small" style="margin:4px 0;padding-left:18px">
-        <li>利馬／Paracas：海平面，先在低海拔調整時差</li>
-        <li>庫斯科：約 3,400 公尺，5/13 晚上抵達，5/14 市區輕鬆遊覽適應，不排重行程</li>
-        <li>聖谷：約 2,800–2,900 公尺；熱水鎮約 2,040 公尺，5/15–5/16 睡低海拔有助恢復</li>
-        <li>馬丘比丘：約 2,430 公尺，不算高，慢慢走即可</li>
-        <li>彩虹山：觀景台約 5,036 公尺，排在 5/18（抵達庫斯科後第 5 天），適應天數最長</li>
+      <p class="small">先在海岸低海拔待 3 天，再上庫斯科 3,400 m；5/14 先在庫斯科市區輕鬆適應一天，聖谷與馬丘比丘海拔較低，彩虹山 5,036 m 放到 5/18、已適應數日後。</p>
+      <div class="small">
+        <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><span style="width:92px;flex:none">利馬・帕拉卡斯</span><span style="flex:1;background:#eee3cb;border-radius:99px;height:14px"><span style="display:block;width:3%;height:14px;border-radius:99px;background:#1f6f5b"></span></span><span style="width:86px;flex:none;text-align:right">約 0–150 m</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><span style="width:92px;flex:none">馬丘比丘</span><span style="flex:1;background:#eee3cb;border-radius:99px;height:14px"><span style="display:block;width:48%;height:14px;border-radius:99px;background:#1f6f5b"></span></span><span style="width:86px;flex:none;text-align:right">約 2,430 m</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><span style="width:92px;flex:none">聖谷</span><span style="flex:1;background:#eee3cb;border-radius:99px;height:14px"><span style="display:block;width:56%;height:14px;border-radius:99px;background:#1f6f5b"></span></span><span style="width:86px;flex:none;text-align:right">約 2,800 m</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><span style="width:92px;flex:none">庫斯科</span><span style="flex:1;background:#eee3cb;border-radius:99px;height:14px"><span style="display:block;width:68%;height:14px;border-radius:99px;background:#1f6f5b"></span></span><span style="width:86px;flex:none;text-align:right">約 3,400 m</span></div>
+        <div style="display:flex;align-items:center;gap:8px;margin:8px 0"><span style="width:92px;flex:none">彩虹山觀景台</span><span style="flex:1;background:#eee3cb;border-radius:99px;height:14px"><span style="display:block;width:100%;height:14px;border-radius:99px;background:#b8542e"></span></span><span style="width:86px;flex:none;text-align:right">約 5,036 m</span></div>
+      </div>
+      <ul class="small" style="margin:8px 0;padding-left:18px">
+        <li>熱水鎮約 2,040 公尺，5/15–5/16 睡低海拔有助恢復</li>
         <li><b>適應原則</b>：抵達庫斯科前兩天不喝酒、多喝水、早睡、避免劇烈運動；頭痛、噁心、呼吸喘是高山症警訊，不要硬撐往上走，休息或下降高度</li>
         <li>出發前可問醫生是否備 Diamox（乙醯唑胺），依醫囑服用</li>
       </ul>
