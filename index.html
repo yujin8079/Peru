@@ -143,6 +143,11 @@ td:last-child,th:last-child{text-align:right}
   <!-- 行程頁籤 -->
   <main id="tab-trip">
     <section class="card">
+      <h2>🌤️ 今日天氣・匯率</h2>
+      <div id="weatherFx" class="small">載入中…</div>
+      <p class="mut">每天開啟時自動更新（Open-Meteo／即時匯率）。<span class="badge">已訂</span> 綠色＝已訂好，<span class="badge todo">待訂</span> 黃色＝還沒訂。</p>
+    </section>
+    <section class="card">
       <h2>✈️ 國際航班 <span class="badge">已訂</span></h2>
       <ul class="small" style="margin:4px 0;padding-left:18px">
         <li>5/8（六）星宇 JX002 台北 → 洛杉磯，21:10 抵達 LAX；洛杉磯停留至 5/10</li>
@@ -150,8 +155,8 @@ td:last-child,th:last-child{text-align:right}
         <li>5/20（四）LATAM LA2478 00:50 利馬 → 07:50 洛杉磯</li>
         <li>5/22（六）星宇 JX001 洛杉磯 → 台北，5/23（日）抵達</li>
       </ul>
-      <p class="mut">洛杉磯兩段停留（5/8–5/10、5/20–5/22）住宿待確認。</p>
-      <h3 style="margin:12px 0 4px">🛫 國內航班（班次已選、未訂，促銷監看中）</h3>
+      <p class="mut">洛杉磯兩段停留（5/8–5/10、5/20–5/22）住宿 <span class="badge todo">待訂</span></p>
+      <h3 style="margin:12px 0 4px">🛫 國內航班 <span class="badge todo">待訂</span>（班次已選，促銷監看中）</h3>
       <ul class="small" style="margin:4px 0;padding-left:18px">
         <li>5/13（四）LATAM LA2069 19:50 利馬 → 21:10 庫斯科（早到機場可申請同日改搭 18:05 LA2217）</li>
         <li>5/19（三）LATAM LA2029 15:35 庫斯科 → 17:10 利馬（當晚銜接 5/20 00:50 國際線）</li>
@@ -301,16 +306,16 @@ const SQL_TEXT = [
 ].join("\n");
 
 const DAYS = [
- {d:"5/10",w:"週一",t:"抵達利馬",items:["22:10 抵達利馬機場，前往 Miraflores 區住宿（連住 2 晚，待訂）"]},
- {d:"5/11",w:"週二",t:"利馬市區慢遊",items:["Miraflores 海岸、舊城區輕鬆逛，調整時差","住利馬 Miraflores（待訂）"]},
- {d:"5/12",w:"週三",t:"Paracas + Huacachina",items:["07:45 Cruz del Sur 巴士 利馬 Javier Prado → 11:20 Paracas（班次已選、未訂）","下午 Huacachina 沙漠綠洲：約 13:00 出發、16:00 越野車＋滑沙看夕陽、約 19:30 返回（半日團待訂）","住 Paracas：Betania <span class='badge'>已訂</span>"]},
- {d:"5/13",w:"週四",t:"納斯卡線 → 飛庫斯科",items:["早上皮斯科機場起飛看納斯卡線（待訂，需帶護照正本）","12:10 Cruz del Sur Paracas → 15:55 利馬，計程車約 17:00 抵達機場","LATAM LA2069 19:50 利馬 → 21:10 庫斯科（班次已選、未訂；早到可申請同日改 18:05 LA2217）","住庫斯科武器廣場周邊（待訂，連住 2 晚）"]},
- {d:"5/14",w:"週五",t:"庫斯科市區・適應海拔",items:["市區輕鬆遊覽，適應 3,400 公尺海拔；不喝酒、多喝水","住庫斯科（待訂）"]},
- {d:"5/15",w:"週六",t:"聖谷 → 熱水鎮",items:["聖谷一日團：Chinchero、Maras、Moray、Ollantaytambo（待訂；大行李寄庫斯科飯店）","PeruRail Vistadome 火車 19:04 Ollantaytambo → 20:45 熱水鎮 <span class='badge'>已訂</span>","住熱水鎮：Inti Punku Machupicchu Hotel &amp; Suites <span class='badge'>已訂</span>（安靜內側房、早餐 05:00）"]},
- {d:"5/16",w:"週日",t:"馬丘比丘",items:["早餐後搭接駁巴士上山（待買，可現場買）","馬丘比丘 Circuit 2 Ruta 2-A，07:00 入場 <span class='badge'>已訂</span>","PeruRail Vistadome 14:55 熱水鎮出發，17:10 轉巴士，19:00 抵達庫斯科 Wanchaq <span class='badge'>已訂</span>","住庫斯科（待訂，連住 3 晚）"]},
- {d:"5/17",w:"週一",t:"Pisac 半日遊",items:["上午 Pisac 遺址梯田與市集（半日團待訂）","下午回庫斯科自由時間","住庫斯科（待訂）"]},
- {d:"5/18",w:"週二",t:"彩虹山",items:["約 04:00 出發，彩虹山一日健行（5,036 公尺，待訂）","住庫斯科（待訂）"]},
- {d:"5/19",w:"週三",t:"庫斯科 → 利馬 → 返程",items:["上午退房寄放行李、庫斯科午餐，約 14:00 取行李去機場","LATAM LA2029 15:35 庫斯科 → 17:10 利馬（班次已選、未訂）","利馬晚餐，21:00 前回機場；5/20 00:50 飛洛杉磯"]}
+ {d:"5/10",w:"週一",t:"抵達利馬・住 Miraflores",items:["22:10 抵達利馬機場，機場接送前往 Miraflores 區","住 Miraflores 連住 2 晚 <span class='badge todo'>待訂</span>"]},
+ {d:"5/11",w:"週二",t:"利馬・Miraflores 慢遊",items:["上午：利馬舊城武器廣場、聖法蘭西斯科修道院地下墓穴","午餐吃 Ceviche（秘魯國菜生魚檸檬醃）","下午：Miraflores 海濱 Malecón 散步、Larcomar 懸崖商場看海、愛情公園","晚上可選：Magic Water Circuit 水舞秀，或 Barranco 文青區","住 Miraflores 第 2 晚 <span class='badge todo'>待訂</span>"]},
+ {d:"5/12",w:"週三",t:"Paracas + Huacachina",items:["07:45 Cruz del Sur 巴士 利馬 Javier Prado → 11:20 Paracas<span class='badge todo'>待訂</span>（班次已選）","下午 Huacachina 沙漠綠洲：約 13:00 出發、16:00 越野車＋滑沙看夕陽、約 19:30 返回（半日團<span class='badge todo'>待訂</span>）","住 Paracas：Betania <span class='badge'>已訂</span>"]},
+ {d:"5/13",w:"週四",t:"納斯卡線 → 飛庫斯科",items:["早上皮斯科機場起飛看納斯卡線（<span class='badge todo'>待訂</span>，需帶護照正本）","12:10 Cruz del Sur Paracas → 15:55 利馬，計程車約 17:00 抵達機場","LATAM LA2069 19:50 利馬 → 21:10 庫斯科（班次已選、<span class='badge todo'>未訂</span>；早到可申請同日改 18:05 LA2217）","住庫斯科武器廣場周邊（<span class='badge todo'>待訂</span>，連住 2 晚）"]},
+ {d:"5/14",w:"週五",t:"庫斯科市區・適應海拔",items:["市區輕鬆遊覽，適應 3,400 公尺海拔；不喝酒、多喝水","住庫斯科（<span class='badge todo'>待訂</span>）"]},
+ {d:"5/15",w:"週六",t:"聖谷 → 熱水鎮",items:["聖谷一日團：Chinchero、Maras、Moray、Ollantaytambo（<span class='badge todo'>待訂</span>；大行李寄庫斯科飯店）","PeruRail Vistadome 火車 19:04 Ollantaytambo → 20:45 熱水鎮 <span class='badge'>已訂</span>","住熱水鎮：Inti Punku Machupicchu Hotel &amp; Suites <span class='badge'>已訂</span>（安靜內側房、早餐 05:00）"]},
+ {d:"5/16",w:"週日",t:"馬丘比丘",items:["早餐後搭接駁巴士上山（<span class='badge todo'>待買</span>，可現場買）","馬丘比丘 Circuit 2 Ruta 2-A，07:00 入場 <span class='badge'>已訂</span>","PeruRail Vistadome 14:55 熱水鎮出發，17:10 轉巴士，19:00 抵達庫斯科 Wanchaq <span class='badge'>已訂</span>","住庫斯科（<span class='badge todo'>待訂</span>，連住 3 晚）"]},
+ {d:"5/17",w:"週一",t:"Pisac 半日遊",items:["上午 Pisac 遺址梯田與市集（半日團<span class='badge todo'>待訂</span>）","下午回庫斯科自由時間","住庫斯科（<span class='badge todo'>待訂</span>）"]},
+ {d:"5/18",w:"週二",t:"彩虹山",items:["約 04:00 出發，彩虹山一日健行（5,036 公尺，<span class='badge todo'>待訂</span>）","住庫斯科（<span class='badge todo'>待訂</span>）"]},
+ {d:"5/19",w:"週三",t:"庫斯科 → 利馬 → 返程",items:["上午退房寄放行李、庫斯科午餐，約 14:00 取行李去機場","LATAM LA2029 15:35 庫斯科 → 17:10 利馬<span class='badge todo'>待訂</span>（班次已選）","利馬晚餐，21:00 前回機場；5/20 00:50 飛洛杉磯"]}
 ];
 
 const $ = id => document.getElementById(id);
@@ -527,6 +532,23 @@ async function init(){
   sb.auth.onAuthStateChange((_e, s) => apply(s));
 }
 init();
+
+// 今日天氣與匯率（開啟時自動抓，免費 API 無需金鑰）
+(async()=>{
+ const el=document.getElementById('weatherFx'); if(!el) return;
+ const cities=[['利馬 Miraflores',-12.12,-77.03],['Paracas',-13.83,-76.25],['庫斯科',-13.53,-71.97],['熱水鎮',-13.15,-72.52]];
+ const icons=c=>c===0?'☀️':c<=2?'🌤️':c===3?'☁️':c<50?'🌫️':c<70?'🌦️':c<80?'🌧️':'⛈️';
+ try{
+  const w=await Promise.all(cities.map(async([n,la,lo])=>{
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=America%2FLima&forecast_days=1`);
+    const j=await r.json();
+    return `${icons(j.current.weather_code)} ${n} ${Math.round(j.current.temperature_2m)}°C（今日 ${Math.round(j.daily.temperature_2m_min[0])}–${Math.round(j.daily.temperature_2m_max[0])}°C）`;
+  }));
+  const fx=await (await fetch('https://open.er-api.com/v6/latest/USD')).json();
+  const twd=fx.rates.TWD, pen=fx.rates.PEN;
+  el.innerHTML=w.join('<br>')+`<br>💱 1 USD ≈ ${twd.toFixed(2)} TWD｜1 PEN ≈ ${(twd/pen).toFixed(2)} TWD｜1 USD ≈ ${pen.toFixed(2)} PEN`;
+ }catch(e){ el.textContent='天氣／匯率載入失敗，重新整理再試。'; }
+})();
 </script>
 </body>
 </html>
